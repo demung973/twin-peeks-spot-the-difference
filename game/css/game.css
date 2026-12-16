@@ -1,0 +1,180 @@
+/* Twin Peeks layout: a warm storybook frame around two picture panels. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #ffe9c9 0%, #f7d9ae 45%, #eebd85 100%);
+  color: #4a2f1d;
+  min-height: 100vh;
+}
+#stage {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 18px 10px;
+  position: relative;
+}
+
+/* ---------- heads-up display ---------- */
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(180deg, #fff8ec, #ffedcf);
+  border: 3px solid #b97e46;
+  border-radius: 18px;
+  padding: 10px 18px;
+  box-shadow: 0 4px 0 #b97e46, 0 10px 24px rgba(122, 72, 20, .25);
+}
+#brand h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: .5px;
+  color: #8a4b16;
+  text-shadow: 0 2px 0 #ffd9a0;
+}
+#game-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #c07a35;
+}
+#level-badge { display: flex; flex-direction: column; gap: 5px; }
+#level-name { font-size: 19px; font-weight: 800; color: #6b3d14; white-space: nowrap; }
+#level-dots { display: flex; gap: 6px; }
+#level-dots i {
+  width: 13px; height: 13px; border-radius: 50%;
+  background: #e8c491; border: 2px solid #b97e46; display: block;
+}
+#level-dots i.done { background: #7fbf4d; }
+#level-dots i.now { background: #ff8a3d; box-shadow: 0 0 0 3px rgba(255, 138, 61, .35); }
+
+#counter {
+  margin-left: auto;
+  text-align: center;
+  background: #8a4b16;
+  color: #fff3df;
+  border-radius: 14px;
+  padding: 7px 16px 9px;
+  min-width: 128px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25);
+}
+#counter-found { display: block; font-size: 13px; font-weight: 700; opacity: .85; }
+#counter-left { display: block; font-size: 27px; line-height: 1.05; }
+#counter-left.pop { animation: counter-pop .45s ease; }
+@keyframes counter-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.28); color: #ffe08a; }
+  100% { transform: scale(1); }
+}
+
+#timer-wrap, #score-wrap { text-align: center; min-width: 86px; }
+#timer-label, #score-label {
+  display: block; font-size: 12px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase; color: #c07a35;
+}
+#timer, #score { font-size: 27px; color: #6b3d14; font-variant-numeric: tabular-nums; }
+#timer.urgent { color: #d63b2f; animation: timer-pulse 1s infinite; }
+@keyframes timer-pulse { 50% { transform: scale(1.12); } }
+#timer-bar {
+  height: 8px; border-radius: 99px; background: #ecd3a8;
+  overflow: hidden; margin-top: 3px; border: 1px solid #d9ae72;
+}
+#timer-fill {
+  height: 100%; width: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, #7fbf4d, #a8d94e);
+  transition: width .25s linear;
+}
+#timer-fill.low { background: linear-gradient(90deg, #d63b2f, #ff8a3d); }
+
+#hearts { font-size: 24px; letter-spacing: 3px; color: #e2493b; white-space: nowrap; }
+#hearts .lost { color: #dec39a; }
+
+#hint-button, #sound-button {
+  font: inherit; font-weight: 800; cursor: pointer;
+  border-radius: 12px; padding: 10px 14px;
+  border: 2px solid #8a4b16;
+  transition: transform .08s ease, filter .15s ease;
+}
+#hint-button {
+  background: linear-gradient(180deg, #ffd94d, #ffb52e);
+  color: #6b3d14; box-shadow: 0 3px 0 #8a4b16;
+}
+#hint-button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+#hint-button:disabled { opacity: .45; cursor: default; }
+#hint-count {
+  background: #8a4b16; color: #ffe9c9; border-radius: 99px;
+  padding: 1px 8px; margin-left: 4px;
+}
+#sound-button { background: #fff8ec; color: #8a4b16; }
+
+/* ---------- the two pictures ---------- */
+#panels {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin-top: 14px;
+}
+.panel-card {
+  margin: 0; padding: 10px 10px 4px;
+  background: #fffdf6;
+  border: 3px solid #b97e46; border-radius: 16px;
+  box-shadow: 0 5px 0 #b97e46, 0 14px 30px rgba(122, 72, 20, .28);
+}
+.panel-card canvas {
+  display: block; width: 578px; height: 540px;
+  border-radius: 9px; cursor: crosshair; background: #eee;
+}
+.panel-card figcaption {
+  text-align: center; font-weight: 800; letter-spacing: 3px;
+  text-transform: uppercase; font-size: 13px; color: #c07a35; padding: 5px 0 3px;
+}
+#versus {
+  font-size: 26px; font-weight: 900; color: #fff3df;
+  background: #e2493b; border: 3px solid #fff3df;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(122, 40, 20, .4);
+  flex: none; z-index: 2; margin: 0 -16px;
+}
+
+/* ---------- status bar ---------- */
+#statusbar { margin-top: 12px; text-align: center; }
+#message { margin: 0; font-size: 18px; font-weight: 700; color: #6b3d14; min-height: 24px; }
+#progress-track {
+  height: 12px; border-radius: 99px; background: #ecd3a8;
+  border: 2px solid #d9ae72; overflow: hidden; margin: 8px auto 4px; max-width: 760px;
+}
+#progress-fill {
+  height: 100%; width: 0%;
+  background: repeating-linear-gradient(45deg, #7fbf4d 0 14px, #93cc5c 14px 28px);
+  transition: width .4s ease;
+}
+#keys-help { margin: 2px 0 0; font-size: 12.5px; color: #a06a33; font-weight: 600; }
+
+/* ---------- win / lose overlay ---------- */
+#overlay {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(74, 47, 29, .45);
+  display: flex; align-items: center; justify-content: center;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: linear-gradient(180deg, #fffaf0, #ffe9c9);
+  border: 4px solid #b97e46; border-radius: 24px;
+  padding: 30px 52px; text-align: center;
+  box-shadow: 0 18px 50px rgba(60, 35, 10, .45);
+  animation: overlay-in .35s cubic-bezier(.2, 1.6, .4, 1);
+}
+@keyframes overlay-in { from { transform: scale(.7) translateY(30px); opacity: 0; } }
+#overlay-title { margin: 0; font-size: 42px; color: #8a4b16; }
+#overlay-text { font-size: 19px; font-weight: 700; color: #6b3d14; margin: 10px 0 4px; }
+#overlay-stars { font-size: 46px; color: #ffb52e; letter-spacing: 8px; text-shadow: 0 2px 0 #c07a35; }
+#overlay-stars .dim { color: #e3cb9f; text-shadow: none; }
+#overlay-button {
+  font: inherit; font-size: 20px; font-weight: 900; cursor: pointer;
+  margin-top: 14px; padding: 12px 34px; border-radius: 14px;
+  background: linear-gradient(180deg, #93cc5c, #6cab3a);
+  color: #fff; border: 2px solid #4e7d27; box-shadow: 0 4px 0 #4e7d27;
+}
+#overlay-button:hover { filter: brightness(1.07); }
