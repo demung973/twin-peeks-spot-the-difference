@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Peeks — Spot the Difference</title>
+<link rel="stylesheet" href="./css/game.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <h1 id="game-title">Twin Peeks</h1>
+      <p id="game-subtitle">Spot the difference</p>
+    </div>
+    <div id="level-badge">
+      <span id="level-name">Level 1 · Cozy Kitchen</span>
+      <span id="level-dots" aria-hidden="true"></span>
+    </div>
+    <div id="counter" role="status" aria-live="polite">
+      <span id="counter-found">0 found</span>
+      <strong id="counter-left">7 left</strong>
+    </div>
+    <div id="timer-wrap">
+      <span id="timer-label">Time</span>
+      <strong id="timer">2:00</strong>
+      <div id="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+    <div id="score-wrap">
+      <span id="score-label">Score</span>
+      <strong id="score">0</strong>
+    </div>
+    <div id="hearts" aria-label="Mistakes left"></div>
+    <button id="hint-button" type="button">Hint <span id="hint-count">3</span></button>
+    <button id="sound-button" type="button" aria-pressed="true">Sound on</button>
+  </header>
+
+  <section id="panels">
+    <figure class="panel-card">
+      <canvas id="panel-left" width="600" height="560" aria-label="Original picture. Click a difference."></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-card">
+      <canvas id="panel-right" width="600" height="560" aria-label="Changed picture. Click a difference."></canvas>
+      <figcaption>Changed</figcaption>
+    </figure>
+  </section>
+
+  <footer id="statusbar">
+    <p id="message" role="status" aria-live="polite">Find every difference between the two pictures. Click either picture to mark one.</p>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+    <p id="keys-help">Keys: H hint · N next level · R restart · 1–5 jump to level</p>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Level clear!</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-stars" aria-hidden="true"></div>
+      <button id="overlay-button" type="button">Next level</button>
+    </div>
+  </div>
+</main>
+<script src="./js/draw-helpers.js"></script>
+<script src="./js/scenes/kitchen.js"></script>
+<script src="./js/scenes/garden.js"></script>
+<script src="./js/scenes/beach.js"></script>
+<script src="./js/scenes/night-city.js"></script>
+<script src="./js/scenes/market.js"></script>
+<script src="./js/levels.js"></script>
+<script src="./js/audio.js"></script>
+<script src="./js/engine.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
